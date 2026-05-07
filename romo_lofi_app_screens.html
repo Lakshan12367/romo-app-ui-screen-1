@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROMO · Lo-Fi App Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-soft: #141414;
+    --bg-card: #1c1c1c;
+    --bg-card2: #222222;
+    --line: rgba(255,255,255,0.07);
+    --line-strong: rgba(255,255,255,0.16);
+    --text: #f0f0f0;
+    --text-dim: rgba(240,240,240,0.5);
+    --text-faint: rgba(240,240,240,0.28);
+    --accent: #d4b418;
+    --accent-glow: #f5d020;
+    --accent-dim: rgba(212,180,24,0.18);
+    --accent-soft: rgba(212,180,24,0.07);
+    --phone-bg: #181818;
+    --phone-border: #2a2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 60px 40px 100px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    max-width: 1600px;
+    margin: 0 auto 70px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .ph-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .ph-title {
+    font-size: 48px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .ph-title em { font-style: normal; color: var(--accent); }
+
+  .ph-meta {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    line-height: 1.9;
+  }
+
+  .ph-meta strong { color: var(--text); font-weight: 500; }
+
+  /* ── SECTION ── */
+  .section {
+    max-width: 1600px;
+    margin: 0 auto 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 36px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .section-header .s-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--text-dim);
+    padding: 7px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 100px;
+  }
+
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .section-header .s-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-left: auto;
+  }
+
+  /* ── PHONE GRID ── */
+  .phone-grid {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  /* ── PHONE FRAME ── */
+  .phone-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .phone-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .phone-label strong {
+    display: block;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+
+  .phone {
+    width: 320px;
+    background: var(--phone-bg);
+    border-radius: 44px;
+    border: 1px solid var(--phone-border);
+    padding: 14px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.04),
+      0 32px 60px -20px rgba(0,0,0,0.9),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    position: relative;
+  }
+
+  .phone-screen {
+    background: var(--bg-soft);
+    border-radius: 34px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 292 / 632;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Status bar */
+  .status-bar {
+    height: 44px;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 22px 8px;
+    justify-content: space-between;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  .status-bar .time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .status-bar .icons {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .status-bar .icons svg {
+    width: 12px;
+    height: 12px;
+    fill: var(--text);
+    opacity: 0.8;
+  }
+
+  /* Dynamic island */
+  .dynamic-island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 28px;
+    background: #000;
+    border-radius: 20px;
+    z-index: 20;
+  }
+
+  /* Home indicator */
+  .home-indicator {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .home-indicator span {
+    width: 100px;
+    height: 4px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 2px;
+  }
+
+  /* ── SCREEN CONTENT ── */
+  .screen-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ─── UTILITY CLASSES for screen building ─── */
+
+  /* Nav bar at top */
+  .screen-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px 10px;
+    flex-shrink: 0;
+  }
+
+  .screen-nav .nav-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .screen-nav .nav-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .nav-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Tab bar */
+  .tab-bar {
+    display: flex;
+    padding: 8px 16px 6px;
+    gap: 2px;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .tab-item {
+    flex: 1;
+    padding: 8px 4px 7px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    border-bottom: 1.5px solid transparent;
+  }
+
+  .tab-item.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Bottom nav */
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 8px 8px 0;
+    border-top: 1px solid var(--line);
+    flex-shrink: 0;
+    background: var(--bg-soft);
+  }
+
+  .bn-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px 6px;
+    gap: 4px;
+  }
+
+  .bn-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background: var(--line);
+  }
+
+  .bn-icon.active {
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+  }
+
+  .bn-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .bn-label.active { color: var(--accent); }
+
+  /* Scroll area */
+  .scroll-area {
+    flex: 1;
+    overflow: hidden;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .scroll-area.pad-top { padding-top: 12px; }
+  .scroll-area.pad-top-lg { padding-top: 20px; }
+
+  /* Placeholder block */
+  .ph-block {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    flex-shrink: 0;
+  }
+
+  .ph-block.active-border {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .ph-thumb {
+    flex-shrink: 0;
+    border-radius: 7px;
+    background: var(--bg-card2);
+    border: 1px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ph-thumb.video::after {
+    content: '▶';
+    font-size: 11px;
+    color: var(--text-dim);
+    position: absolute;
+  }
+
+  .ph-thumb.image::after {
+    content: '⬚';
+    font-size: 14px;
+    color: var(--text-dim);
+    position: absolute;
+  }
+
+  .ph-thumb.article::after {
+    content: '≡';
+    font-size: 14px;
+    color: var(--text-dim);
+    position: absolute;
+  }
+
+  .ph-block-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ph-block-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+  }
+
+  .ph-block.active-border .ph-block-tag { color: var(--accent); }
+
+  .ph-block-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ph-block-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+  }
+
+  .ph-dot-badge {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  /* Category pills */
+  .pill-row {
+    display: flex;
+    gap: 7px;
+    padding: 8px 16px;
+    flex-shrink: 0;
+  }
+
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--line-strong);
+    color: var(--text-dim);
+    background: transparent;
+    white-space: nowrap;
+  }
+
+  .pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+    font-weight: 700;
+  }
+
+  /* Text placeholder lines */
+  .ph-line {
+    height: 8px;
+    background: var(--line-strong);
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .ph-line-sm { height: 6px; background: var(--line); border-radius: 3px; }
+
+  /* Centered hero content */
+  .screen-hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 24px;
+    gap: 16px;
+    text-align: center;
+  }
+
+  /* ROMO logo mark — dot grid */
+  .logo-mark {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 5px;
+    padding: 12px;
+    flex-shrink: 0;
+  }
+
+  .logo-mark span {
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .logo-mark span:nth-child(5) {
+    background: var(--accent-glow);
+    transform: scale(1.3);
+  }
+
+  .logo-wordmark {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .logo-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+
+  /* Button */
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    border-radius: 12px;
+    padding: 13px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--line-strong);
+    color: var(--text-dim);
+    border-radius: 12px;
+    padding: 11px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  /* Section label inside screen */
+  .screen-section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.28em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    padding: 12px 20px 6px;
+    flex-shrink: 0;
+  }
+
+  /* Stat row */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 8px;
+    padding: 8px 16px;
+    flex-shrink: 0;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-card .s-num {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+
+  .stat-card .s-num.accent { color: var(--accent); }
+
+  .stat-card .s-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5px;
+    letter-spacing: 0.15em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+  }
+
+  /* Divider */
+  .screen-divider {
+    height: 1px;
+    background: var(--line);
+    margin: 0 16px;
+    flex-shrink: 0;
+  }
+
+  /* Large image thumb inside screen */
+  .big-thumb {
+    margin: 0 16px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--line-strong);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Dot matrix pattern for lo-fi thumbnails */
+  .dot-matrix {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    gap: 0;
+    opacity: 0.35;
+  }
+
+  /* Action sheet overlay */
+  .action-sheet {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--line-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 16px 16px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 20;
+  }
+
+  .action-sheet-handle {
+    width: 36px;
+    height: 3px;
+    background: var(--line-strong);
+    border-radius: 2px;
+    align-self: center;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+
+  .action-sheet-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    padding: 0 4px;
+    flex-shrink: 0;
+  }
+
+  .action-btn {
+    padding: 13px 16px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    flex-shrink: 0;
+  }
+
+  .action-btn.primary-action {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .action-btn .a-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--line);
+    border: 1px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .action-btn.primary-action .a-icon {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+  }
+
+  .action-btn .a-text {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .action-btn.primary-action .a-text { color: var(--accent); }
+
+  .action-btn .a-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .action-btn.primary-action .a-sub { color: var(--accent); opacity: 0.7; }
+
+  .action-btn .a-label { display: flex; flex-direction: column; }
+
+  /* Dimmed background behind sheet */
+  .sheet-bg-dim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 10;
+  }
+
+  /* Sync animation dots */
+  .sync-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .sync-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .sync-dots span:nth-child(2) { opacity: 0.7; }
+  .sync-dots span:nth-child(3) { opacity: 1; }
+
+  /* Progress bar */
+  .progress-track {
+    height: 3px;
+    background: var(--line-strong);
+    border-radius: 2px;
+    width: 100%;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* Pair illustration */
+  .pair-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 0;
+    flex-shrink: 0;
+  }
+
+  .pair-phone-icon {
+    width: 36px;
+    height: 56px;
+    border-radius: 8px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .pair-device-icon {
+    width: 52px;
+    height: 36px;
+    border-radius: 6px;
+    border: 1.5px solid var(--accent);
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px;
+  }
+
+  .pair-arrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+  }
+
+  /* Settings rows */
+  .settings-row {
+    display: flex;
+    align-items: center;
+    padding: 11px 20px;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .settings-row:last-child { border-bottom: none; }
+
+  .settings-row .sr-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--bg-card2);
+    border: 1px solid var(--line-strong);
+    flex-shrink: 0;
+  }
+
+  .settings-row .sr-label {
+    font-size: 12.5px;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .settings-row .sr-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .settings-row .sr-value.accent { color: var(--accent); }
+
+  .toggle {
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: var(--accent);
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .toggle::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #000;
+    top: 3px;
+    right: 4px;
+  }
+
+  .toggle.off {
+    background: var(--bg-card2);
+    border: 1px solid var(--line-strong);
+  }
+  .toggle.off::after {
+    background: var(--text-faint);
+    left: 3px;
+    right: auto;
+  }
+
+  /* Empty state illustration */
+  .empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .empty-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .empty-circle::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+
+  .empty-circle-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .empty-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .empty-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    line-height: 1.7;
+  }
+
+  /* Onboarding dots */
+  .ob-dots {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+  }
+
+  .ob-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .ob-dot.active {
+    width: 16px;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+
+  /* Flow illustration for onboarding */
+  .flow-illus {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 0;
+  }
+
+  .flow-illus-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    width: 100%;
+  }
+
+  .flow-illus-step.highlight {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .flow-illus-step .fi-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    flex-shrink: 0;
+    width: 20px;
+  }
+
+  .flow-illus-step .fi-text {
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .flow-illus-arrow {
+    font-size: 9px;
+    color: var(--text-faint);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Device connection status */
+  .connection-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .connection-badge .conn-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Overlay dim (for action sheet screens) */
+  .overlay-dim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(1px);
+    z-index: 15;
+  }
+
+  /* Released item style */
+  .ph-block.released {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+
+  .ph-block.released .ph-block-title {
+    color: var(--text-dim);
+  }
+
+  /* Tag chip */
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    background: var(--bg-card2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .tag-chip.video { color: #7cc5ff; border-color: rgba(124,197,255,0.3); background: rgba(124,197,255,0.06); }
+  .tag-chip.image { color: #c5a3ff; border-color: rgba(197,163,255,0.3); background: rgba(197,163,255,0.06); }
+  .tag-chip.article { color: var(--accent); border-color: var(--accent-dim); background: var(--accent-soft); }
+
+  /* Footer spacer in screen */
+  .spacer-sm { height: 8px; flex-shrink: 0; }
+  .spacer-md { height: 16px; flex-shrink: 0; }
+
+  /* Notification banner */
+  .notif-banner {
+    margin: 8px 16px 0;
+    background: var(--bg-card);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .notif-banner .nb-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .notif-banner .nb-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ─── PAGE HEADER ─── -->
+<header class="page-header">
+  <div>
+    <div class="ph-label">ROMO · Mobile Application</div>
+    <h1 class="ph-title">Lo-fi <em>UI Screens</em></h1>
+  </div>
+  <div class="ph-meta">
+    <strong>Platform</strong> · iOS · 375px<br>
+    <strong>Screens</strong> · 15 total<br>
+    <strong>Fidelity</strong> · Lo-fi wireframe<br>
+    <strong>System</strong> · ROMO v2.1
+  </div>
+</header>
+
+<!-- ═════════════════════════════════════════════════ -->
+<!-- SECTION 01 · BOOT FLOW                           -->
+<!-- ═════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="s-num">FLOW · 01</div>
+    <h2>Boot & Onboarding</h2>
+    <div class="s-tag">3 screens</div>
+  </div>
+  <div class="phone-grid">
+
+    <!-- S01 · SPLASH -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5" opacity="0.5"/><rect x="8" y="7" width="3" height="5" rx="0.5" opacity="0.3"/></svg>
+              <svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 6 Q6 1 9 6 Q6 11 3 6" fill="currentColor" opacity="0.6"/></svg>
+              <svg viewBox="0 0 12 12"><rect x="0.5" y="2.5" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="10" y="4.5" width="1.5" height="3" rx="0.75"/><rect x="1.5" y="3.5" width="5" height="5" rx="0.5" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-hero" style="gap:20px;">
+              <div class="logo-mark">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="logo-wordmark">ROMO</div>
+                <div class="logo-sub">Relief of Missing Out</div>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:8px;">
+                <span style="width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:0.4;"></span>
+                <span style="width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:0.7;"></span>
+                <span style="width:5px;height:5px;border-radius:50%;background:var(--accent);"></span>
+              </div>
+            </div>
+            <div style="padding:0 20px;flex-shrink:0;">
+              <div class="progress-track" style="margin-bottom:6px;">
+                <div class="progress-fill" style="width:35%;"></div>
+              </div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.2em;color:var(--text-faint);text-align:center;text-transform:uppercase;padding-bottom:8px;">Loading</div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S01</strong>Splash</div>
+    </div>
+
+    <!-- S02 · ONBOARDING 1 — What is ROMO -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5" opacity="0.5"/><rect x="8" y="7" width="3" height="5" rx="0.5" opacity="0.3"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div style="flex:1;padding:20px 20px 0;display:flex;flex-direction:column;gap:18px;">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.28em;color:var(--accent);text-transform:uppercase;">Stop saving. Start deciding.</div>
+                <div style="font-size:22px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;">Your saved<br>content, finally<br>under control.</div>
+              </div>
+
+              <div class="flow-illus">
+                <div class="flow-illus-step highlight">
+                  <span class="fi-num">01</span>
+                  <span class="fi-text">Share content to ROMO</span>
+                </div>
+                <div class="flow-illus-arrow">↓</div>
+                <div class="flow-illus-step">
+                  <span class="fi-num">02</span>
+                  <span class="fi-text">Syncs to your device</span>
+                </div>
+                <div class="flow-illus-arrow">↓</div>
+                <div class="flow-illus-step">
+                  <span class="fi-num">03</span>
+                  <span class="fi-text">Review. Keep or release.</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="padding:16px 20px;display:flex;flex-direction:column;gap:10px;">
+              <div class="ob-dots">
+                <div class="ob-dot active"></div>
+                <div class="ob-dot"></div>
+                <div class="ob-dot"></div>
+              </div>
+              <div class="btn-primary">Get Started</div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S02</strong>Onboarding · What is ROMO</div>
+    </div>
+
+    <!-- S03 · ONBOARDING 2 — How it works -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5" opacity="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div style="flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.28em;color:var(--accent);text-transform:uppercase;">How it works</div>
+                <div style="font-size:20px;font-weight:700;letter-spacing:-0.02em;line-height:1.25;">Share anything.<br>Decide later.</div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;">
+                  <div style="width:28px;height:28px;border-radius:7px;background:var(--accent-dim);border:1px solid var(--accent);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;">📤</div>
+                  <div style="display:flex;flex-direction:column;gap:3px;"><div style="font-size:12px;font-weight:700;">Tap Share → ROMO</div><div style="font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.12em;">From any app</div></div>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;">
+                  <div style="width:28px;height:28px;border-radius:7px;background:var(--bg-card2);border:1px solid var(--line-strong);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;">⚡</div>
+                  <div style="display:flex;flex-direction:column;gap:3px;"><div style="font-size:12px;font-weight:700;">Auto-syncs to device</div><div style="font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.12em;">Silent · wireless</div></div>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;">
+                  <div style="width:28px;height:28px;border-radius:7px;background:var(--bg-card2);border:1px solid var(--line-strong);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;">🎛</div>
+                  <div style="display:flex;flex-direction:column;gap:3px;"><div style="font-size:12px;font-weight:700;">Review on ROMO device</div><div style="font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.12em;">Off-phone · intentional</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="padding:12px 20px;display:flex;flex-direction:column;gap:10px;">
+              <div class="ob-dots">
+                <div class="ob-dot"></div>
+                <div class="ob-dot active"></div>
+                <div class="ob-dot"></div>
+              </div>
+              <div class="btn-primary">Continue</div>
+              <div class="btn-ghost">Skip intro</div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S03</strong>Onboarding · How it works</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════ -->
+<!-- SECTION 02 · SETUP FLOW                          -->
+<!-- ═════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="s-num">FLOW · 02</div>
+    <h2>Device Setup</h2>
+    <div class="s-tag">2 screens</div>
+  </div>
+  <div class="phone-grid">
+
+    <!-- S04 · PAIR DEVICE -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5" opacity="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div style="flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.28em;color:var(--accent);text-transform:uppercase;margin-bottom:6px;">Step 3 of 3</div>
+                <div style="font-size:20px;font-weight:700;letter-spacing:-0.02em;">Connect your<br>ROMO device</div>
+              </div>
+
+              <!-- Pairing illustration -->
+              <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+                <div class="pair-illustration" style="padding:0;">
+                  <div class="pair-phone-icon">
+                    <div style="width:18px;height:10px;border-radius:2px;background:var(--line-strong);"></div>
+                    <div style="width:10px;height:3px;border-radius:1.5px;background:var(--line);margin-top:4px;"></div>
+                  </div>
+                  <div class="pair-arrow">~ ~ ~</div>
+                  <div class="pair-device-icon">
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;">
+                      <span style="width:4px;height:4px;border-radius:50%;background:var(--accent);display:block;"></span>
+                      <span style="width:4px;height:4px;border-radius:50%;background:var(--accent);display:block;"></span>
+                      <span style="width:4px;height:4px;border-radius:50%;background:var(--accent-glow);display:block;"></span>
+                    </div>
+                  </div>
+                </div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:0.18em;color:var(--text-faint);text-transform:uppercase;text-align:center;">Turn on ROMO device<br>to begin pairing</div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;">
+                  <span style="font-size:12px;font-weight:500;">ROMO-001</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;">Found</span>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;opacity:0.4;">
+                  <span style="font-size:12px;color:var(--text-dim);">Searching...</span>
+                </div>
+              </div>
+            </div>
+            <div style="padding:12px 20px 12px;">
+              <div class="btn-primary">Connect ROMO-001</div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S04</strong>Device Pairing</div>
+    </div>
+
+    <!-- S05 · PAIRED SUCCESS -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5" opacity="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-hero">
+              <!-- Rings -->
+              <div style="position:relative;width:90px;height:90px;display:flex;align-items:center;justify-content:center;">
+                <div style="position:absolute;inset:0;border-radius:50%;border:1px solid rgba(212,180,24,0.2);"></div>
+                <div style="position:absolute;inset:12px;border-radius:50%;border:1px solid rgba(212,180,24,0.35);"></div>
+                <div style="width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:15px;">✓</div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:6px;align-items:center;">
+                <div style="font-size:18px;font-weight:700;letter-spacing:-0.02em;">Device Connected</div>
+                <div class="connection-badge"><span class="conn-dot"></span>ROMO-001 · Online</div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;">
+                <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;">
+                  <div style="font-size:20px;font-weight:700;letter-spacing:-0.03em;color:var(--accent);">0</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.15em;color:var(--text-faint);text-transform:uppercase;margin-top:3px;">Queue</div>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;">
+                  <div style="font-size:20px;font-weight:700;letter-spacing:-0.03em;">100%</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.15em;color:var(--text-faint);text-transform:uppercase;margin-top:3px;">Battery</div>
+                </div>
+              </div>
+
+              <div class="btn-primary" style="width:100%;">Go to Queue</div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S05</strong>Paired Successfully</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════ -->
+<!-- SECTION 03 · QUEUE FLOW                          -->
+<!-- ═════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="s-num">FLOW · 03</div>
+    <h2>Queue</h2>
+    <div class="s-tag">4 screens</div>
+  </div>
+  <div class="phone-grid">
+
+    <!-- S06 · QUEUE EMPTY -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="1" width="3" height="11" rx="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-nav">
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <div class="nav-mono">ROMO</div>
+                <div class="nav-title">Queue</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <div class="connection-badge" style="font-size:7.5px;padding:4px 9px;"><span class="conn-dot"></span>ONLINE</div>
+                <div class="nav-icon-btn">
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="rgba(244,244,244,0.5)" stroke-width="1.2"/><line x1="6.5" y1="4" x2="6.5" y2="9" stroke="rgba(244,244,244,0.5)" stroke-width="1.2"/><circle cx="6.5" cy="3" r="0.5" fill="rgba(244,244,244,0.5)"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="tab-bar">
+              <div class="tab-item active">Queue</div>
+              <div class="tab-item">Kept</div>
+              <div class="tab-item">Released</div>
+              <div class="tab-item">Personal</div>
+            </div>
+            <div class="empty-state">
+              <div class="empty-circle">
+                <div class="empty-circle-dot"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;text-align:center;">
+                <div class="empty-title">Queue is clear</div>
+                <div class="empty-sub">Share anything from<br>any app to add to ROMO</div>
+              </div>
+              <div style="margin-top:8px;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;width:100%;">
+                <div style="width:24px;height:24px;border-radius:6px;background:var(--accent-dim);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">📤</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:0.12em;color:var(--text-dim);text-transform:uppercase;line-height:1.4;">Share → ROMO<br>from any app</div>
+              </div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S06</strong>Queue · Empty State</div>
+    </div>
+
+    <!-- S07 · QUEUE POPULATED -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="1" width="3" height="11" rx="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-nav">
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <div class="nav-mono">ROMO</div>
+                <div class="nav-title">Queue</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <div class="connection-badge" style="font-size:7.5px;padding:4px 9px;"><span class="conn-dot"></span>SYNCED</div>
+                <div class="nav-icon-btn">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2h8M2 6h8M2 10h5" stroke="rgba(244,244,244,0.5)" stroke-width="1.2" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-bar">
+              <div class="tab-item active">Queue · 12</div>
+              <div class="tab-item">Kept</div>
+              <div class="tab-item">Released</div>
+              <div class="tab-item">Personal</div>
+            </div>
+
+            <!-- Category pills -->
+            <div class="pill-row">
+              <div class="pill active">All</div>
+              <div class="pill">Video · 4</div>
+              <div class="pill">Image · 6</div>
+              <div class="pill">Article · 2</div>
+            </div>
+
+            <div class="scroll-area">
+              <div class="ph-block active-border">
+                <div class="ph-thumb video" style="width:44px;height:44px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">VIDEO · 14:32</div>
+                  <div class="ph-block-title">Hidden cost of saving everything</div>
+                  <div class="ph-block-sub">Minimal Futures · 2d ago</div>
+                </div>
+                <div class="ph-dot-badge"></div>
+              </div>
+
+              <div class="ph-block">
+                <div class="ph-thumb image" style="width:44px;height:44px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">IMAGE · JPG</div>
+                  <div class="ph-block-title">Architecture sketch ref</div>
+                  <div class="ph-block-sub">are.na · 3d ago</div>
+                </div>
+              </div>
+
+              <div class="ph-block">
+                <div class="ph-thumb article" style="width:44px;height:44px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">ARTICLE · 12 MIN</div>
+                  <div class="ph-block-title">Slow computing and temporal autonomy</div>
+                  <div class="ph-block-sub">medium.com · 4d ago</div>
+                </div>
+              </div>
+
+              <div class="ph-block">
+                <div class="ph-thumb video" style="width:44px;height:44px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">VIDEO · 8:11</div>
+                  <div class="ph-block-title">Why bookmarks become graveyards</div>
+                  <div class="ph-block-sub">Slow Design · 5d ago</div>
+                </div>
+              </div>
+
+              <div class="ph-block">
+                <div class="ph-thumb image" style="width:44px;height:44px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">IMAGE · PNG</div>
+                  <div class="ph-block-title">Brutalist UI reference</div>
+                  <div class="ph-block-sub">pinterest · 6d ago</div>
+                </div>
+              </div>
+              <div class="spacer-md"></div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S07</strong>Queue · Populated</div>
+    </div>
+
+    <!-- S08 · ITEM DETAIL — Video -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="1" width="3" height="11" rx="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-nav">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="nav-icon-btn">
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8 3L4 6.5L8 10" stroke="rgba(244,244,244,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.22em;color:var(--text-dim);text-transform:uppercase;">Queue · 1/12</div>
+              </div>
+              <div class="tag-chip video">VIDEO</div>
+            </div>
+
+            <!-- Video thumb -->
+            <div class="big-thumb" style="height:130px;margin:0 16px;">
+              <div style="position:absolute;inset:0;background:linear-gradient(135deg,var(--bg-card2),var(--bg-card));"></div>
+              <!-- lo-fi dot pattern -->
+              <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.15;" viewBox="0 0 200 130">
+                <defs><pattern id="dots" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="rgba(212,180,24,1)"/></pattern></defs>
+                <rect width="200" height="130" fill="url(#dots)"/>
+              </svg>
+              <!-- Play button -->
+              <div style="position:absolute;width:36px;height:36px;border-radius:50%;background:rgba(212,180,24,0.9);display:flex;align-items:center;justify-content:center;font-size:13px;">▶</div>
+              <!-- Duration badge -->
+              <div style="position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,0.75);padding:3px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.1em;color:var(--text);">14:32</div>
+            </div>
+
+            <div style="padding:14px 18px 8px;display:flex;flex-direction:column;gap:10px;">
+              <div style="font-size:15px;font-weight:700;letter-spacing:-0.01em;line-height:1.3;">Hidden cost of saving everything</div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:0.15em;color:var(--text-faint);text-transform:uppercase;">Minimal Futures</span>
+                <span style="width:3px;height:3px;border-radius:50%;background:var(--text-faint);"></span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:0.15em;color:var(--text-faint);text-transform:uppercase;">Saved 2d ago</span>
+              </div>
+              <div class="screen-divider"></div>
+            </div>
+
+            <div style="padding:0 18px;display:flex;flex-direction:column;gap:8px;">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.22em;color:var(--text-faint);text-transform:uppercase;">Sent to device</div>
+              <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;display:flex;align-items:center;gap:8px;">
+                <div style="width:6px;height:6px;border-radius:50%;background:var(--accent);"></div>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:0.12em;color:var(--text-dim);text-transform:uppercase;">Synced to ROMO-001</span>
+              </div>
+            </div>
+
+            <div style="flex:1;"></div>
+
+            <div style="padding:10px 16px;display:flex;gap:8px;">
+              <div class="btn-ghost" style="flex:1;padding:11px 8px;font-size:9.5px;">Keep</div>
+              <div class="btn-ghost" style="flex:1;padding:11px 8px;font-size:9.5px;color:var(--accent);border-color:var(--accent);">Release</div>
+              <div class="btn-ghost" style="flex:1;padding:11px 8px;font-size:9.5px;">Archive</div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S08</strong>Item Detail · Video</div>
+    </div>
+
+    <!-- S09 · QUEUE FILTERED — Image category -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="1" width="3" height="11" rx="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-nav">
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <div class="nav-mono">ROMO</div>
+                <div class="nav-title">Queue</div>
+              </div>
+              <div class="nav-icon-btn">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="4.5" cy="4.5" r="3" stroke="rgba(244,244,244,0.5)" stroke-width="1.2"/><line x1="7" y1="7" x2="10" y2="10" stroke="rgba(244,244,244,0.5)" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+
+            <div class="tab-bar">
+              <div class="tab-item active">Queue · 12</div>
+              <div class="tab-item">Kept</div>
+              <div class="tab-item">Released</div>
+              <div class="tab-item">Personal</div>
+            </div>
+
+            <div class="pill-row">
+              <div class="pill">All</div>
+              <div class="pill">Video · 4</div>
+              <div class="pill active">Image · 6</div>
+              <div class="pill">Article · 2</div>
+            </div>
+
+            <!-- Image grid view -->
+            <div style="padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;overflow:hidden;">
+              <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:1;position:relative;">
+                <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.2;" viewBox="0 0 100 100"><defs><pattern id="d2" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="rgba(212,180,24,1)"/></pattern></defs><rect width="100" height="100" fill="url(#d2)"/></svg>
+                <div style="position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,0.7);padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:7.5px;color:rgba(240,240,240,0.7);letter-spacing:0.1em;">NEW</div>
+              </div>
+              <div style="background:var(--bg-card);border:1px solid var(--accent);border-radius:10px;overflow:hidden;aspect-ratio:1;position:relative;">
+                <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.25;" viewBox="0 0 100 100"><defs><pattern id="d3" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="rgba(212,180,24,1)"/></pattern></defs><rect width="100" height="100" fill="url(#d3)"/></svg>
+                <div style="position:absolute;inset:0;border-radius:10px;border:1px solid var(--accent);"></div>
+              </div>
+              <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:1;position:relative;">
+                <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.15;" viewBox="0 0 100 100"><defs><pattern id="d4" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="rgba(212,180,24,1)"/></pattern></defs><rect width="100" height="100" fill="url(#d4)"/></svg>
+              </div>
+              <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:1;position:relative;">
+                <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.12;" viewBox="0 0 100 100"><defs><pattern id="d5" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="0.8" fill="rgba(212,180,24,1)"/></pattern></defs><rect width="100" height="100" fill="url(#d5)"/></svg>
+              </div>
+            </div>
+            <div class="spacer-md"></div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S09</strong>Queue · Image Filter</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════ -->
+<!-- SECTION 04 · ACTION FLOW                         -->
+<!-- ═════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="s-num">FLOW · 04</div>
+    <h2>Actions & Sync</h2>
+    <div class="s-tag">3 screens</div>
+  </div>
+  <div class="phone-grid">
+
+    <!-- S10 · ACTION SHEET -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content" style="position:relative;">
+            <!-- Dimmed content behind -->
+            <div class="overlay-dim"></div>
+
+            <div class="screen-nav" style="position:relative;z-index:5;">
+              <div class="nav-mono">QUEUE · 1/12</div>
+              <div class="tag-chip video">VIDEO</div>
+            </div>
+
+            <div style="padding:0 16px;position:relative;z-index:5;">
+              <div class="big-thumb" style="height:100px;margin:0;">
+                <div style="position:absolute;inset:0;background:var(--bg-card);"></div>
+                <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.15;" viewBox="0 0 200 100"><defs><pattern id="d6" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="rgba(212,180,24,1)"/></pattern></defs><rect width="200" height="100" fill="url(#d6)"/></svg>
+                <div style="position:absolute;font-size:11px;color:white;left:12px;bottom:8px;font-weight:600;font-size:11.5px;">Hidden cost of saving...</div>
+              </div>
+            </div>
+
+            <!-- Action sheet -->
+            <div class="action-sheet" style="position:absolute;">
+              <div class="action-sheet-handle"></div>
+              <div class="action-sheet-title">What would you like to do?</div>
+
+              <div class="action-btn primary-action">
+                <div class="a-icon">◎</div>
+                <div class="a-label">
+                  <div class="a-text">Release</div>
+                  <div class="a-sub">Remove from queue</div>
+                </div>
+              </div>
+
+              <div class="action-btn">
+                <div class="a-icon">□</div>
+                <div class="a-label">
+                  <div class="a-text">Keep</div>
+                  <div class="a-sub">Keep in queue</div>
+                </div>
+              </div>
+
+              <div class="action-btn">
+                <div class="a-icon">⊡</div>
+                <div class="a-label">
+                  <div class="a-text">Archive</div>
+                  <div class="a-sub">Save to Personal</div>
+                </div>
+              </div>
+
+              <div style="height:6px;"></div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S10</strong>Action Sheet</div>
+    </div>
+
+    <!-- S11 · SYNCING -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="1" width="3" height="11" rx="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-nav">
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <div class="nav-mono">ROMO</div>
+                <div class="nav-title">Syncing</div>
+              </div>
+            </div>
+
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:22px;text-align:center;">
+              <!-- Sync animation -->
+              <div style="position:relative;width:80px;height:80px;display:flex;align-items:center;justify-content:center;">
+                <div style="position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);opacity:0.3;"></div>
+                <div style="position:absolute;inset:10px;border-radius:50%;border:1.5px solid var(--accent);opacity:0.5;"></div>
+                <div style="position:absolute;inset:20px;border-radius:50%;border:1.5px solid var(--accent);opacity:0.7;"></div>
+                <div style="width:22px;height:22px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:10px;">⟳</div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div style="font-size:16px;font-weight:700;letter-spacing:-0.02em;">Syncing to device</div>
+                <div class="sync-dots">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
+                <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;">
+                  <div style="flex:1;">
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.2em;color:var(--text-faint);text-transform:uppercase;margin-bottom:4px;">Transferring</div>
+                    <div class="progress-track">
+                      <div class="progress-fill" style="width:58%;"></div>
+                    </div>
+                  </div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--accent);">7/12</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+                  <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;">
+                    <div style="font-size:16px;font-weight:700;color:var(--accent);">4</div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:0.12em;color:var(--text-faint);text-transform:uppercase;margin-top:2px;">Video</div>
+                  </div>
+                  <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;">
+                    <div style="font-size:16px;font-weight:700;">6</div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:0.12em;color:var(--text-faint);text-transform:uppercase;margin-top:2px;">Image</div>
+                  </div>
+                  <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;">
+                    <div style="font-size:16px;font-weight:700;">2</div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:0.12em;color:var(--text-faint);text-transform:uppercase;margin-top:2px;">Article</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.22em;color:var(--text-faint);text-transform:uppercase;text-align:center;">ROMO-001 · Background sync · Silent</div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S11</strong>Syncing to Device</div>
+    </div>
+
+    <!-- S12 · RELEASE CONFIRM -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-hero" style="gap:18px;">
+              <!-- Expanding rings -->
+              <div style="position:relative;width:100px;height:100px;display:flex;align-items:center;justify-content:center;">
+                <div style="position:absolute;inset:0;border-radius:50%;border:1px solid rgba(212,180,24,0.15);"></div>
+                <div style="position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(212,180,24,0.3);"></div>
+                <div style="position:absolute;inset:28px;border-radius:50%;border:1px solid rgba(212,180,24,0.5);"></div>
+                <div style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;">◎</div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:6px;align-items:center;">
+                <div style="font-size:20px;font-weight:700;letter-spacing:-0.02em;">Released</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.28em;color:var(--text-faint);text-transform:uppercase;">Item removed · Queue lighter</div>
+              </div>
+
+              <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;width:100%;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.2em;color:var(--text-faint);text-transform:uppercase;margin-bottom:8px;">Released item</div>
+                <div style="font-size:12.5px;font-weight:600;">Hidden cost of saving everything</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--text-faint);letter-spacing:0.1em;margin-top:4px;text-transform:uppercase;">VIDEO · 14:32</div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:6px;">
+                <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;">
+                  <div style="font-size:22px;font-weight:700;letter-spacing:-0.03em;">11</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:0.15em;color:var(--text-faint);text-transform:uppercase;margin-top:3px;">In Queue</div>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;">
+                  <div style="font-size:22px;font-weight:700;letter-spacing:-0.03em;color:var(--accent);">1</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:0.15em;color:var(--text-faint);text-transform:uppercase;margin-top:3px;">Released</div>
+                </div>
+              </div>
+
+              <div class="btn-primary" style="width:100%;">Continue Reviewing</div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S12</strong>Release Confirmation</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════ -->
+<!-- SECTION 05 · HISTORY FLOW                        -->
+<!-- ═════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="s-num">FLOW · 05</div>
+    <h2>History & Settings</h2>
+    <div class="s-tag">3 screens</div>
+  </div>
+  <div class="phone-grid">
+
+    <!-- S13 · KEPT TAB -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="1" width="3" height="11" rx="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-nav">
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <div class="nav-mono">ROMO</div>
+                <div class="nav-title">Kept</div>
+              </div>
+            </div>
+            <div class="tab-bar">
+              <div class="tab-item">Queue · 12</div>
+              <div class="tab-item active">Kept · 8</div>
+              <div class="tab-item">Released</div>
+              <div class="tab-item">Personal</div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-card"><div class="s-num accent">8</div><div class="s-label">Kept</div></div>
+              <div class="stat-card"><div class="s-num">32</div><div class="s-label">Released</div></div>
+              <div class="stat-card"><div class="s-num">5</div><div class="s-label">Archived</div></div>
+            </div>
+            <div class="screen-divider"></div>
+
+            <div class="scroll-area pad-top">
+              <div class="ph-block">
+                <div class="ph-thumb article" style="width:40px;height:40px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">ARTICLE · 8 MIN</div>
+                  <div class="ph-block-title">FOMO to ROMO: a new framework</div>
+                  <div class="ph-block-sub">Kept 5d ago</div>
+                </div>
+              </div>
+              <div class="ph-block">
+                <div class="ph-thumb video" style="width:40px;height:40px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">VIDEO · 22:14</div>
+                  <div class="ph-block-title">Phygital interaction patterns</div>
+                  <div class="ph-block-sub">Kept 6d ago</div>
+                </div>
+              </div>
+              <div class="ph-block">
+                <div class="ph-thumb image" style="width:40px;height:40px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">IMAGE · PNG</div>
+                  <div class="ph-block-title">Brutalist UI inspiration ref</div>
+                  <div class="ph-block-sub">Kept 1w ago</div>
+                </div>
+              </div>
+              <div class="ph-block">
+                <div class="ph-thumb video" style="width:40px;height:40px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">VIDEO · 12:05</div>
+                  <div class="ph-block-title">Attention economy explained</div>
+                  <div class="ph-block-sub">Kept 1w ago</div>
+                </div>
+              </div>
+              <div class="spacer-md"></div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S13</strong>Kept Tab</div>
+    </div>
+
+    <!-- S14 · PERSONAL TAB -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="1" width="3" height="11" rx="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-nav">
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <div class="nav-mono">ROMO</div>
+                <div class="nav-title">Personal</div>
+              </div>
+            </div>
+            <div class="tab-bar">
+              <div class="tab-item">Queue · 12</div>
+              <div class="tab-item">Kept</div>
+              <div class="tab-item">Released</div>
+              <div class="tab-item active">Personal · 5</div>
+            </div>
+
+            <div class="screen-section-label">Your curated archive</div>
+
+            <div class="scroll-area">
+              <!-- Article item with tag -->
+              <div class="ph-block">
+                <div class="ph-thumb article" style="width:40px;height:40px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">ARTICLE · 15 MIN</div>
+                  <div class="ph-block-title">Slow computing and temporal autonomy</div>
+                  <div class="ph-block-sub">Archived 2w ago</div>
+                </div>
+              </div>
+              <div class="ph-block">
+                <div class="ph-thumb image" style="width:40px;height:40px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">IMAGE · REF</div>
+                  <div class="ph-block-title">Muji product photography style</div>
+                  <div class="ph-block-sub">Archived 2w ago</div>
+                </div>
+              </div>
+              <div class="ph-block">
+                <div class="ph-thumb video" style="width:40px;height:40px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">VIDEO · 45:00</div>
+                  <div class="ph-block-title">Dieter Rams lecture on less</div>
+                  <div class="ph-block-sub">Archived 3w ago</div>
+                </div>
+              </div>
+              <div class="ph-block">
+                <div class="ph-thumb article" style="width:40px;height:40px;"></div>
+                <div class="ph-block-info">
+                  <div class="ph-block-tag">ARTICLE · 7 MIN</div>
+                  <div class="ph-block-title">Why I stopped using bookmarks</div>
+                  <div class="ph-block-sub">Archived 1mo ago</div>
+                </div>
+              </div>
+              <div class="spacer-md"></div>
+            </div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S14</strong>Personal Archive</div>
+    </div>
+
+    <!-- S15 · SETTINGS -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+              <svg viewBox="0 0 12 12"><rect x="0" y="3" width="3" height="9" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="1" width="3" height="11" rx="0.5"/></svg>
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-nav">
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <div class="nav-mono">ROMO</div>
+                <div class="nav-title">Settings</div>
+              </div>
+            </div>
+
+            <!-- Profile card -->
+            <div style="margin:0 16px 4px;background:var(--bg-card);border:1px solid var(--accent);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;">
+              <div style="width:40px;height:40px;border-radius:50%;background:var(--accent-dim);border:1px solid var(--accent);display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;padding:9px;">
+                <span style="border-radius:50%;background:var(--accent);"></span>
+                <span style="border-radius:50%;background:var(--accent);"></span>
+                <span style="border-radius:50%;background:var(--accent);"></span>
+                <span style="border-radius:50%;background:var(--accent);"></span>
+                <span style="border-radius:50%;background:var(--accent-glow);transform:scale(1.4);"></span>
+                <span style="border-radius:50%;background:var(--accent);"></span>
+                <span style="border-radius:50%;background:var(--accent);"></span>
+                <span style="border-radius:50%;background:var(--accent);"></span>
+                <span style="border-radius:50%;background:var(--accent);"></span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:13px;font-weight:700;">ROMO-001 Connected</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-top:2px;">Battery 82% · Synced</div>
+              </div>
+            </div>
+
+            <div class="screen-section-label" style="padding-top:14px;">Device</div>
+            <div style="margin:0 16px;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;overflow:hidden;">
+              <div class="settings-row">
+                <div class="sr-icon"></div>
+                <div class="sr-label">Auto Sync</div>
+                <div class="toggle"></div>
+              </div>
+              <div class="settings-row">
+                <div class="sr-icon"></div>
+                <div class="sr-label">Sync on Wi-Fi only</div>
+                <div class="toggle off"></div>
+              </div>
+              <div class="settings-row">
+                <div class="sr-icon"></div>
+                <div class="sr-label">Device Brightness</div>
+                <div class="sr-value">70%</div>
+              </div>
+            </div>
+
+            <div class="screen-section-label">Preferences</div>
+            <div style="margin:0 16px;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;overflow:hidden;">
+              <div class="settings-row">
+                <div class="sr-icon"></div>
+                <div class="sr-label">Queue Limit</div>
+                <div class="sr-value accent">50 Items</div>
+              </div>
+              <div class="settings-row">
+                <div class="sr-icon"></div>
+                <div class="sr-label">Auto-Release after</div>
+                <div class="sr-value">30 days</div>
+              </div>
+              <div class="settings-row">
+                <div class="sr-icon"></div>
+                <div class="sr-label">Haptic Feedback</div>
+                <div class="toggle"></div>
+              </div>
+            </div>
+
+            <div class="screen-section-label">About</div>
+            <div style="margin:0 16px;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;overflow:hidden;">
+              <div class="settings-row">
+                <div class="sr-icon"></div>
+                <div class="sr-label">Version</div>
+                <div class="sr-value">1.0.0</div>
+              </div>
+            </div>
+            <div class="spacer-md"></div>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+      <div class="phone-label"><strong>S15</strong>Settings</div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
